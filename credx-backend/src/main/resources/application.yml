@@ -1,0 +1,6 @@
+server:
+  port: 8080
+
+firebase:
+  config:
+    path: classpath:firebase-service-account.json

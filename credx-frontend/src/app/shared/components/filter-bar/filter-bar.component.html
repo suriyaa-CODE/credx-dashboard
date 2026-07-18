@@ -1,0 +1,44 @@
+<div class="glass-card filter-bar-container">
+  <div class="filter-group search-group">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" placeholder="Search jobs, skills, companies..." [(ngModel)]="searchTerm" (ngModelChange)="onFilterChange()" class="filter-input search-input">
+  </div>
+
+  <div class="filter-controls">
+    <div class="filter-group">
+      <select [(ngModel)]="workModeFilter" (ngModelChange)="onFilterChange()" class="filter-input">
+        <option value="All">All Work Modes</option>
+        <option value="Remote">Remote</option>
+        <option value="Onsite">Onsite</option>
+        <option value="Hybrid">Hybrid</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <select [(ngModel)]="locationFilter" (ngModelChange)="onFilterChange()" class="filter-input">
+        <option value="All">All Locations</option>
+        <option value="San Francisco">San Francisco</option>
+        <option value="New York">New York</option>
+        <option value="Seattle">Seattle</option>
+        <option value="Austin">Austin</option>
+        <option value="Remote">Remote</option>
+      </select>
+    </div>
+
+    <div class="filter-group toggle-group">
+      <label class="toggle-label">
+        <input type="checkbox" [(ngModel)]="visaSponsorshipOnly" (ngModelChange)="onFilterChange()">
+        <span class="toggle-text">Visa Sponsorship</span>
+      </label>
+    </div>
+
+    <div class="filter-group sort-group">
+      <span class="sort-label">Sort by:</span>
+      <select [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()" class="filter-input">
+        <option value="score">Match Score</option>
+        <option value="date">Date Posted</option>
+        <option value="company">Company</option>
+      </select>
+    </div>
+  </div>
+</div>

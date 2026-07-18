@@ -1,0 +1,39 @@
+.gauge-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-svg {
+  transform: rotate(-90deg);
+}
+
+.gauge-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.gauge-progress {
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-text {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-heading);
+  text-shadow: 0 0 10px currentColor;
+}
+
+.score {
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.percent {
+  font-size: 1em;
+  font-weight: 600;
+  margin-left: 2px;
+}

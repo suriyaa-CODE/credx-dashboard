@@ -1,0 +1,139 @@
+<div class="profile-container" *ngIf="!isLoading">
+  <div class="profile-header">
+    <h1 class="page-title">Your Profile</h1>
+    <p class="subtitle">Complete your profile to get better job matches.</p>
+  </div>
+
+  <form (ngSubmit)="saveProfile()" class="profile-form">
+    <!-- Personal Info -->
+    <div class="glass-card section-card">
+      <h2 class="section-title">Personal Information</h2>
+      
+      <div class="form-row">
+        <div class="form-group half-width">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="profile.name" name="name" class="input-field" required>
+        </div>
+        
+        <div class="form-group half-width">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="profile.email" name="email" class="input-field disabled" disabled>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="glass-card section-card">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-desc">Add skills to match with job requirements.</p>
+      
+      <div class="form-group">
+        <div class="skill-input-container">
+          <input 
+            type="text" 
+            [(ngModel)]="newSkill" 
+            name="newSkill"
+            class="input-field" 
+            placeholder="Type a skill and press Enter"
+            (keydown.enter)="$event.preventDefault(); addSkill()">
+          <button type="button" class="btn-secondary" (click)="addSkill()">Add</button>
+        </div>
+        
+        <div class="skills-container">
+          <div class="skill-chip" *ngFor="let skill of profile.skills; let i = index">
+            {{ skill }}
+            <button type="button" class="remove-skill" (click)="removeSkill(i)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Academic -->
+    <div class="glass-card section-card">
+      <h2 class="section-title">Academic</h2>
+      
+      <div class="form-group">
+        <label>GPA (0.0 - 10.0)</label>
+        <div class="gpa-input-wrapper">
+          <input 
+            type="number" 
+            [(ngModel)]="profile.gpa" 
+            name="gpa" 
+            class="input-field" 
+            min="0" max="10" step="0.1">
+          <div class="gpa-indicator" [style.width]="(profile.gpa / 10 * 100) + '%'"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Authorization -->
+    <div class="glass-card section-card">
+      <h2 class="section-title">Work Authorization</h2>
+      
+      <div class="radio-group">
+        <label class="radio-card" [class.selected]="profile.workAuthorization === 'Indian Citizen'">
+          <input type="radio" [(ngModel)]="profile.workAuthorization" name="workAuth" value="Indian Citizen">
+          <div class="radio-content">Indian Citizen</div>
+        </label>
+        
+        <label class="radio-card" [class.selected]="profile.workAuthorization === 'OCI / PIO'">
+          <input type="radio" [(ngModel)]="profile.workAuthorization" name="workAuth" value="OCI / PIO">
+          <div class="radio-content">OCI / PIO</div>
+        </label>
+        
+        <label class="radio-card" [class.selected]="profile.workAuthorization === 'Work Visa Required'">
+          <input type="radio" [(ngModel)]="profile.workAuthorization" name="workAuth" value="Work Visa Required">
+          <div class="radio-content">Work Visa Required</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Preferences -->
+    <div class="glass-card section-card">
+      <h2 class="section-title">Preferences</h2>
+      
+      <div class="form-group mb-4">
+        <label>Preferred Work Mode</label>
+        <div class="radio-group">
+          <label class="radio-card" [class.selected]="profile.preferredWorkMode === 'Remote'">
+            <input type="radio" [(ngModel)]="profile.preferredWorkMode" name="workMode" value="Remote">
+            <div class="radio-content">Remote</div>
+          </label>
+          <label class="radio-card" [class.selected]="profile.preferredWorkMode === 'Onsite'">
+            <input type="radio" [(ngModel)]="profile.preferredWorkMode" name="workMode" value="Onsite">
+            <div class="radio-content">Onsite</div>
+          </label>
+          <label class="radio-card" [class.selected]="profile.preferredWorkMode === 'Hybrid'">
+            <input type="radio" [(ngModel)]="profile.preferredWorkMode" name="workMode" value="Hybrid">
+            <div class="radio-content">Hybrid</div>
+          </label>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Preferred Locations</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label" *ngFor="let loc of locations">
+            <input type="checkbox" 
+                   [checked]="profile.preferredLocations.includes(loc)" 
+                   (change)="toggleLocation(loc)">
+            <span class="checkbox-text">{{ loc }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary btn-large" [disabled]="isSaving">
+        <span *ngIf="!isSaving && !saveSuccess">Save Profile</span>
+        <span class="spinner" *ngIf="isSaving"></span>
+        <span class="success-content" *ngIf="saveSuccess">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Saved Successfully
+        </span>
+      </button>
+    </div>
+  </form>
+</div>

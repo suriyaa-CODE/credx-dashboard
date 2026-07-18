@@ -1,0 +1,41 @@
+<div class="gauge-container" [style.width.px]="size" [style.height.px]="size">
+  <svg [attr.width]="size" [attr.height]="size" class="gauge-svg">
+    <!-- Drop shadow / Glow filter -->
+    <defs>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="5" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+
+    <!-- Background Circle -->
+    <circle
+      class="gauge-bg"
+      [attr.cx]="size/2"
+      [attr.cy]="size/2"
+      [attr.r]="radius"
+      [attr.stroke-width]="strokeWidth"
+      fill="transparent"
+    ></circle>
+
+    <!-- Progress Circle -->
+    <circle
+      class="gauge-progress"
+      [attr.cx]="size/2"
+      [attr.cy]="size/2"
+      [attr.r]="radius"
+      [attr.stroke-width]="strokeWidth"
+      [attr.stroke]="color"
+      fill="transparent"
+      [style.stroke-dasharray]="circumference"
+      [style.stroke-dashoffset]="strokeDashoffset"
+      filter="url(#glow)"
+      stroke-linecap="round"
+    ></circle>
+  </svg>
+
+  <div class="gauge-text" [style.color]="color">
+    <span class="score">{{ score }}</span>
+    <span class="percent">%</span>
+  </div>
+</div>
