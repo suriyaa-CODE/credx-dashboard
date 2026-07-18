@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  apiUrl: '/api',
   firebaseConfig: {
     apiKey: 'AIzaSyCao3GjJ6kAngBcq3-p2VXVhIsOpXa9wok',
     authDomain: 'credx-dashboard.firebaseapp.com',

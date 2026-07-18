@@ -18,15 +18,26 @@ public class FirebaseConfig {
     @PostConstruct
     public void init() {
         try {
-            InputStream serviceAccount = getClass().getClassLoader().getResourceAsStream("firebase-service-account.json");
-            
-            if (serviceAccount == null) {
-                System.err.println("Warning: firebase-service-account.json not found in classpath. Firebase initialization skipped.");
-                return;
+            GoogleCredentials credentials;
+            String firebaseEnv = System.getenv("FIREBASE_CREDENTIALS");
+
+            if (firebaseEnv != null && !firebaseEnv.trim().isEmpty()) {
+                // Load from environment variable (Render)
+                credentials = GoogleCredentials.fromStream(new java.io.ByteArrayInputStream(firebaseEnv.getBytes()));
+                System.out.println("Firebase credentials loaded from environment variable.");
+            } else {
+                // Fallback to local file (Development)
+                InputStream serviceAccount = getClass().getClassLoader().getResourceAsStream("firebase-service-account.json");
+                if (serviceAccount == null) {
+                    System.err.println("Warning: firebase-service-account.json not found in classpath. Firebase initialization skipped.");
+                    return;
+                }
+                credentials = GoogleCredentials.fromStream(serviceAccount);
+                System.out.println("Firebase credentials loaded from classpath file.");
             }
-            
+
             FirebaseOptions options = FirebaseOptions.builder()
-                .setCredentials(GoogleCredentials.fromStream(serviceAccount))
+                .setCredentials(credentials)
                 .build();
                 
             if (FirebaseApp.getApps().isEmpty()) {
