@@ -1,0 +1,1 @@
+import {p as p$1,N as ow,O as e,T}from'./main-RTOVCOCB.js';var p=class r{http=p$1(ow);apiUrl=e.apiUrl+"/profiles";getProfile(t){return this.http.get(`${this.apiUrl}/${t}`)}saveProfile(t){return this.http.post(this.apiUrl,t,{responseType:"text"})}static \u0275fac=function(a){return new(a||r)};static \u0275prov=T({token:r,factory:r.\u0275fac,providedIn:"root"})};export{p};
