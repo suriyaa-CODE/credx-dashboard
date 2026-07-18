@@ -90,8 +90,9 @@ export class ProfileComponent implements OnInit {
         this.saveSuccess = false;
         this.cdr.detectChanges();
       }, 3000);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to save profile', error);
+      alert('Failed to save profile. Error: ' + (error.message || 'Unknown error. Check console.'));
     } finally {
       this.isSaving = false;
       this.cdr.detectChanges();
