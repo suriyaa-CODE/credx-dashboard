@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://credx-backend-placeholder.onrender.com/api',
+  apiUrl: 'https://credx-dashboard.onrender.com/api',
   firebaseConfig: {
     apiKey: 'AIzaSyCao3GjJ6kAngBcq3-p2VXVhIsOpXa9wok',
     authDomain: 'credx-dashboard.firebaseapp.com',
