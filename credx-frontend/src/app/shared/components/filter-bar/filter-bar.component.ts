@@ -13,7 +13,6 @@ export class FilterBarComponent {
   searchTerm = '';
   workModeFilter: 'All' | 'Remote' | 'Onsite' | 'Hybrid' = 'All';
   locationFilter = 'All';
-  visaSponsorshipOnly = false;
   sortBy: 'score' | 'date' | 'company' = 'score';
 
   @Output() filterChange = new EventEmitter<any>();
@@ -23,7 +22,6 @@ export class FilterBarComponent {
       searchTerm: this.searchTerm,
       workMode: this.workModeFilter,
       location: this.locationFilter,
-      visaSponsorshipOnly: this.visaSponsorshipOnly,
       sortBy: this.sortBy
     });
   }

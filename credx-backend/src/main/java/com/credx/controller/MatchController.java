@@ -13,7 +13,6 @@ import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("/api/matches")
-@CrossOrigin(origins = "http://localhost:4200")
 public class MatchController {
 
     private final MatchingService matchingService;

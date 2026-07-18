@@ -94,10 +94,6 @@ export class DashboardComponent implements OnInit {
       result = result.filter(m => m.job.location === filters.location);
     }
 
-    if (filters.visaSponsorshipOnly) {
-      result = result.filter(m => m.job.visaSponsorshipAvailable);
-    }
-
     if (filters.sortBy === 'score') {
       result.sort((a, b) => b.matchScore - a.matchScore);
     } else if (filters.sortBy === 'date') {

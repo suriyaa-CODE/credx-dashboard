@@ -10,7 +10,6 @@ import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("/api/profiles")
-@CrossOrigin(origins = "http://localhost:4200")
 public class ProfileController {
 
     private final ProfileService profileService;

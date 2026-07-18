@@ -17,19 +17,14 @@
     <div class="filter-group">
       <select [(ngModel)]="locationFilter" (ngModelChange)="onFilterChange()" class="filter-input">
         <option value="All">All Locations</option>
-        <option value="San Francisco">San Francisco</option>
-        <option value="New York">New York</option>
-        <option value="Seattle">Seattle</option>
-        <option value="Austin">Austin</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Pune">Pune</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi NCR">Delhi NCR</option>
         <option value="Remote">Remote</option>
       </select>
-    </div>
-
-    <div class="filter-group toggle-group">
-      <label class="toggle-label">
-        <input type="checkbox" [(ngModel)]="visaSponsorshipOnly" (ngModelChange)="onFilterChange()">
-        <span class="toggle-text">Visa Sponsorship</span>
-      </label>
     </div>
 
     <div class="filter-group sort-group">

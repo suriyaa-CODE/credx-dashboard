@@ -12,7 +12,6 @@ import java.util.concurrent.ExecutionException;
 
 @RestController
 @RequestMapping("/api/jobs")
-@CrossOrigin(origins = "http://localhost:4200")
 public class JobController {
 
     private final JobService jobService;
